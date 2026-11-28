@@ -7,6 +7,7 @@ public class PlayerManager : Singleton<PlayerManager>
     public PlayerMovement Movement {get; private set;}
     public PlayerShoot Shoot {get; private set;}
     public PlayerInteract Interact {get; private set;}
+    public PlayerParry Parry {get; private set;}
     public PlayerLeveling Leveling {get; private set;}
     public Transform Transform {get; private set;}
 
@@ -21,6 +22,7 @@ public class PlayerManager : Singleton<PlayerManager>
         Movement = GetComponent<PlayerMovement>();
         Shoot = GetComponent<PlayerShoot>();
         Interact = GetComponentInChildren<PlayerInteract>();
+        Parry = GetComponentInChildren<PlayerParry>();
         Leveling = GetComponentInChildren<PlayerLeveling>();
         Transform = transform;
         Stats = Instantiate(BaseStats);

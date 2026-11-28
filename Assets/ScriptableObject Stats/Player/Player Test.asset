@@ -15,6 +15,7 @@ MonoBehaviour:
   MaxHealth: 6
   MovementSpeed: 8
   ParryCooldown: 0.2
+  CurrentLevel: 1
   AttackLevel: 1
   SpeedLevel: 1
   LuckLevel: 1
@@ -26,5 +27,5 @@ MonoBehaviour:
   BulletSpeed: 20
   BulletLifetime: 3
   BulletKnockback: 4
-  ShootCooldown: 0.35
+  ShootCooldown: 0.1
   ShootInaccuracy: 2

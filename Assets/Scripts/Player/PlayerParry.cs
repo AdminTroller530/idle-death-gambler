@@ -12,7 +12,7 @@ public class PlayerParry : MonoBehaviour
     private float _parryCooldown = 0;
 
     public static bool IsParrying = false;
-    public static bool WasParrySuccessful = false; //successful parry = can parry again immediately
+    private bool _wasParrySuccessful = false; //successful parry = can parry again immediately
 
     void Awake()
     {
@@ -42,12 +42,18 @@ public class PlayerParry : MonoBehaviour
         _animator.SetBool("IsParrying", IsParrying);
     }
 
+    public void SuccessfulParry()
+    {
+        Screenshake.Instance.Shake(0.8f);
+        _wasParrySuccessful = true;
+    }
+
     public void Parry(InputAction.CallbackContext context)
     {
-        if (context.started && ((_parryCooldown <= 0 && !IsParrying) || WasParrySuccessful))
+        if (context.started && ((_parryCooldown <= 0 && !IsParrying) || _wasParrySuccessful))
         {
             IsParrying = true;
-            WasParrySuccessful = false;
+            _wasParrySuccessful = false;
             _parryTimer = _parryTimerMax;
             _parryCooldown = _parryCooldownMax;
             _parryParticles.Play();
