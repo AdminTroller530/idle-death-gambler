@@ -33,7 +33,6 @@ public class EnemyBullet : MonoBehaviour
     [SerializeField] private LayerMask _wallMask;
 
     private float _parryImpactFrameTimer = 0;
-    private const float PARRY_IMPACT_FRAME_TIMER_MAX = 0.05f;
 
     public event Action<RaycastHit2D, float> OnTouchWall; // <RaycastHit, angle>
 
@@ -161,9 +160,11 @@ public class EnemyBullet : MonoBehaviour
                 _maxLifetime *= 3;
                 _lifetime = _maxLifetime;
                 _speed *= 2f;
-                _damage *= 10;
+                _damage *= 8;
+
+
                 PlayerManager.Instance.Parry.SuccessfulParry();
-                _parryImpactFrameTimer = PARRY_IMPACT_FRAME_TIMER_MAX;
+                _parryImpactFrameTimer = PlayerParry.PARRY_IMPACT_FRAME_TIMER_MAX;
                 _isParried = true;
 
                 var destroyParticlesColor = _destroyParticles.main;

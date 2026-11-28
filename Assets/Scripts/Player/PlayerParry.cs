@@ -14,6 +14,8 @@ public class PlayerParry : MonoBehaviour
     public static bool IsParrying = false;
     private bool _wasParrySuccessful = false; //successful parry = can parry again immediately
 
+    public const float PARRY_IMPACT_FRAME_TIMER_MAX = 0.08f;
+
     void Awake()
     {
         _animator = GetComponent<Animator>();
@@ -44,7 +46,8 @@ public class PlayerParry : MonoBehaviour
 
     public void SuccessfulParry()
     {
-        Screenshake.Instance.Shake(0.8f);
+        Screenshake.Instance.Shake(0.6f);
+        PlayerManager.Instance.Movement.StartParryImpactFrameTimer(PARRY_IMPACT_FRAME_TIMER_MAX);
         _wasParrySuccessful = true;
     }
 

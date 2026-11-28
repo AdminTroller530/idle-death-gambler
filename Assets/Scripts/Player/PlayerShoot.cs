@@ -8,7 +8,6 @@ public class PlayerShoot : MonoBehaviour
 {
     private Vector2 _mousePos;
     private PlayerBullet _bulletPrefab;
-    private bool _isHoldingShoot;
 
     private PlayerBaseStats _stats;
     private float _shootCooldown = 0;
@@ -31,8 +30,6 @@ public class PlayerShoot : MonoBehaviour
     
     public void Shoot(InputAction.CallbackContext context)
     {
-        _isHoldingShoot = context.ReadValueAsButton();
-
         if (context.started && !PauseManager.IsPaused && _shootCooldown <= 0 && ChipsManager.Instance.GetChipsAmount() >= _stats.ChipsPerShot && !PlayerMelee.IsMeleeing && !PlayerParry.IsParrying && FloorManager.Instance.CurrentFloorType != FloorType.Shop)
         {
             ShootBullet();
@@ -78,12 +75,5 @@ public class PlayerShoot : MonoBehaviour
     private void Update()
     {
         if (_shootCooldown > 0) _shootCooldown -= Time.deltaTime;
-        // if (_isHoldingShoot && _shootCooldown <= 0 && ChipsManager.Instance.GetChipsAmount() >= _stats.ChipsPerShot && !PlayerMelee.IsMeleeing && !PlayerParry.IsParrying && FloorManager.Instance.CurrentFloorType != FloorType.Shop)
-        // {
-        //     ShootBullet();
-            
-        //     _shootCooldown = _stats.ShootCooldown;
-        //     ChipsManager.Instance.DecreaseChips(_stats.ChipsPerShot);
-        // }
     }
 }

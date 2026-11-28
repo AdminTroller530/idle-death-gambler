@@ -17,6 +17,8 @@ public class PlayerMovement : MonoBehaviour
     private Animator _animator;
     private SpriteRenderer _sr;
 
+    private float _parryImpactFrameTimer = 0;
+
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody2D>();
@@ -44,6 +46,11 @@ public class PlayerMovement : MonoBehaviour
     public void Move(InputAction.CallbackContext context)
     {
         _move = context.ReadValue<Vector2>().normalized;
+    }
+
+    public void StartParryImpactFrameTimer(float timerMax)
+    {
+        _parryImpactFrameTimer = timerMax;
     }
 
     private void Animate()
@@ -79,7 +86,12 @@ public class PlayerMovement : MonoBehaviour
     {
         _speed = InCombat ? _stats.MovementSpeed : _stats.MovementSpeed * 2;
         if (PlayerMelee.IsMeleeing) _speed /= 2;
-        if (PlayerParry.IsParrying) _speed *= 0.7f;
+        // if (PlayerParry.IsParrying) _speed *= 0.7f;
+
+        if (_parryImpactFrameTimer > 0) {
+            _parryImpactFrameTimer -= Time.deltaTime;
+            _speed = 0;
+        }
     }
 
     // DEBUG ONLY
