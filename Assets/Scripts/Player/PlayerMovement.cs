@@ -77,9 +77,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        _speed = InCombat ? _stats.MovementSpeed : _stats.MovementSpeed * 1.75f;
+        _speed = InCombat ? _stats.MovementSpeed : _stats.MovementSpeed * 2;
         if (PlayerMelee.IsMeleeing) _speed /= 2;
-        if (PlayerParry.IsParrying) _speed *= 0.6f;
+        if (PlayerParry.IsParrying) _speed *= 0.7f;
     }
 
     // DEBUG ONLY

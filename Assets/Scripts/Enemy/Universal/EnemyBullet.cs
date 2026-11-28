@@ -153,8 +153,8 @@ public class EnemyBullet : MonoBehaviour
 
                 _maxLifetime *= 3;
                 _lifetime = _maxLifetime;
-                _speed *= 1.5f;
-                _damage *= 4;
+                _speed *= 2f;
+                _damage *= 8;
                 PlayerParry.WasParrySuccessful = true;
                 _isParried = true;
 

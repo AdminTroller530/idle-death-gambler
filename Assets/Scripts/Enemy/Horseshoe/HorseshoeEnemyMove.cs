@@ -87,6 +87,7 @@ public class HorseshoeEnemyMove : EnemyMove
             if (PlayerParry.IsParrying && IsLunging)
             {
                 EndLunge();
+                _enemyBase.GetComponent<EnemyHealth>().TakeDamage(8);
                 TakeKnockback(-_lungeVector, _lungeSpeed);
             }
             else PlayerManager.Instance.Health.TakeEnemyDamage(gameObject, _stats.CollisionDamage);
