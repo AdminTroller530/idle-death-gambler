@@ -5657,6 +5657,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65414c065c5c97f4581cfcdf3ba44871, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  _parrySound:
+    Guid:
+      Data1: -454606878
+      Data2: 1227330718
+      Data3: -1292673606
+      Data4: -1752487928
+    Path: event:/successful Parry
 --- !u!95 &1180599062
 Animator:
   serializedVersion: 7

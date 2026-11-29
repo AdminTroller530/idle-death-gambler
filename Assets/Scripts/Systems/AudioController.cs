@@ -15,7 +15,13 @@ public class AudioController : Singleton<AudioController>
 
     private void Start()
     {
+        _musicEventInstance.setVolume(0.4f);
         _musicEventInstance.start();
+    }
+
+    public void PlayOneShot(EventReference sound, Vector2 pos)
+    {
+        RuntimeManager.PlayOneShot(sound, pos);
     }
 
     public void UpdateLowPass(float target)

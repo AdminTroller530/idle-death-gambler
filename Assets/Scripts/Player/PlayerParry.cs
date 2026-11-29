@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,6 +16,8 @@ public class PlayerParry : MonoBehaviour
     private bool _wasParrySuccessful = false; //successful parry = can parry again immediately
 
     public const float PARRY_IMPACT_FRAME_TIMER_MAX = 0.08f;
+
+    [SerializeField] private EventReference _parrySound;
 
     void Awake()
     {
@@ -48,6 +51,7 @@ public class PlayerParry : MonoBehaviour
     {
         Screenshake.Instance.Shake(0.6f);
         PlayerManager.Instance.Movement.StartParryImpactFrameTimer(PARRY_IMPACT_FRAME_TIMER_MAX);
+        AudioController.Instance.PlayOneShot(_parrySound, PlayerManager.Instance.Transform.position);
         _wasParrySuccessful = true;
     }
 
