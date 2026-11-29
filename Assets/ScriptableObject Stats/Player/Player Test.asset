@@ -27,5 +27,5 @@ MonoBehaviour:
   BulletSpeed: 20
   BulletLifetime: 3
   BulletKnockback: 4
-  ShootCooldown: 0.1
+  ShootCooldown: 0.125
   ShootInaccuracy: 2
