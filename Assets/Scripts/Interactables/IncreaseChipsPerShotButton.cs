@@ -35,7 +35,7 @@ public class IncreaseChipsPerShotButton : MonoBehaviour, IInteractable
 
     private void UpdateCost()
     {
-        _cost = _stats.ChipsPerShot * 5;
+        _cost = _stats.ChipsPerShot * 15;
     }
 
     public string GetInteractableText()

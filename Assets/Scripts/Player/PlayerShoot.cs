@@ -72,6 +72,7 @@ public class PlayerShoot : MonoBehaviour
         bullet.transform.rotation = GetFinalShootAngle();
         bullet.Initialize(_stats);
 
+        _playerGunVisual.StartGunRecoil();
         _shootParticles.Play();
     }
 

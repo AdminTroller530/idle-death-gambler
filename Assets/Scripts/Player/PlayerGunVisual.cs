@@ -11,6 +11,12 @@ public class PlayerGunVisual : MonoBehaviour
     private const float GUN_ORIENTATION_DEADZONE = 10f;
     private const float SPRITE_OFFSET = 0.6f;
 
+    private const float GUN_RECOIL_MAX_DEGREES = 40;
+    private const float GUN_RECOIL_SPEED = 10f;
+    private const float GUN_RECOIL_TIMER_MAX = 0.3f;
+    private float _gunRecoilTimer = GUN_RECOIL_TIMER_MAX;
+    private const float E = 2.718f;
+
     private void Awake()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
@@ -33,6 +39,27 @@ public class PlayerGunVisual : MonoBehaviour
             transform.localScale = new Vector3(1, -1 ,1);
             _gunOrientation = Left;
         }
-        transform.rotation = Quaternion.Euler(0, 0, _shootAngle);
+
+        float _gunRecoil = 0;
+
+        if (_gunRecoilTimer < GUN_RECOIL_TIMER_MAX) {
+            _gunRecoil = GetGunRecoilOffsetFromTime(_gunRecoilTimer);
+            if (_gunOrientation == Left) _gunRecoil = -_gunRecoil;
+
+            _gunRecoilTimer += Time.deltaTime;
+        }
+
+        transform.rotation = Quaternion.Euler(0, 0, _shootAngle + _gunRecoil);
+    }
+
+    public void StartGunRecoil()
+    {
+        _gunRecoilTimer = 0;
+    }
+
+    private float GetGunRecoilOffsetFromTime(float t)
+    {
+        t *= 10f;
+        return (GUN_RECOIL_MAX_DEGREES / 0.42888f) * t * Mathf.Pow(E, -Mathf.Pow(t, 2));
     }
 }
