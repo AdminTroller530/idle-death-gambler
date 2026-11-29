@@ -16,6 +16,7 @@ public class PlayerShoot : MonoBehaviour
 
     private PlayerGunVisual _playerGunVisual;
     [SerializeField] private Transform _shootPoint;
+    [SerializeField] private ParticleSystem _shootParticles;
 
     private void Awake()
     {
@@ -70,6 +71,8 @@ public class PlayerShoot : MonoBehaviour
         bullet.transform.position = _shootPoint.position;
         bullet.transform.rotation = GetFinalShootAngle();
         bullet.Initialize(_stats);
+
+        _shootParticles.Play();
     }
 
     private void Update()

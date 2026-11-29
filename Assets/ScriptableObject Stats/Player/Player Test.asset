@@ -22,7 +22,7 @@ MonoBehaviour:
   MeleeDamage: 5
   MeleeCooldown: 0.4
   MeleeKnockback: 15
-  ChipsPerShot: 4
+  ChipsPerShot: 3
   BulletDamageMultiplier: 1
   BulletSpeed: 20
   BulletLifetime: 3
