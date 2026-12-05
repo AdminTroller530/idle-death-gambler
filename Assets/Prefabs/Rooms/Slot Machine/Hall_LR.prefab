@@ -77,7 +77,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5, y: 8}
+  m_Size: {x: 9, y: 8}
   m_EdgeRadius: 0
 --- !u!114 &7930707323622010409
 MonoBehaviour:
@@ -1992,6 +1992,10 @@ PrefabInstance:
     - target: {fileID: 5698987772152460496, guid: 8fdedde6542cf4d40807e5efae861d7a, type: 3}
       propertyPath: m_Priority
       value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5698987772152460496, guid: 8fdedde6542cf4d40807e5efae861d7a, type: 3}
+      propertyPath: m_ShadowMesh.m_LocalBounds.m_Center.y
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5698987772152460496, guid: 8fdedde6542cf4d40807e5efae861d7a, type: 3}
       propertyPath: m_ShadowMesh.m_LocalBounds.m_Extent.x
