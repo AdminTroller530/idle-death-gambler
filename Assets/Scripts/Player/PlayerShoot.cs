@@ -73,6 +73,10 @@ public class PlayerShoot : MonoBehaviour
         bullet.Initialize(_stats);
 
         _playerGunVisual.StartGunRecoil();
+        
+        _shootParticles.gameObject.transform.position = _shootPoint.position;
+        _shootParticles.gameObject.transform.rotation = _shootPoint.rotation;
+        _shootParticles.gameObject.transform.localScale = _shootPoint.localScale;
         _shootParticles.Play();
     }
 
